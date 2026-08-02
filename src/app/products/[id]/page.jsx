@@ -9,6 +9,78 @@ import {
 import { ObjectId } from "mongodb";
 import { notFound } from "next/navigation";
 
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+
+  const collection = await dbConnect(collections.PRODUCTS);
+
+  const product = await collection.findOne({
+    _id: new ObjectId(id),
+  });
+
+  
+
+  const discountPrice = Math.round(
+    product.price - (product.price * product.discount) / 100
+  );
+
+  return {
+    title: `${product.title} | Hero Kidz`,
+
+    description:
+      product.description?.slice(0, 160) ||
+      `Buy ${product.title} at the best price from Hero Kidz.`,
+
+    keywords: [
+      product.title,
+      "Kids Toys",
+      "Educational Toys",
+      "Hero Kidz",
+      "Bangladesh Toy Store",
+    ],
+
+    alternates: {
+      canonical: `https://hero-kidz-opal.vercel.app/products/${id}`,
+    },
+
+    openGraph: {
+      title: product.title,
+      description:
+        product.description?.slice(0, 160) ||
+        `Buy ${product.title} from Hero Kidz.`,
+
+      url: `https://hero-kidz-opal.vercel.app/products/${id}`,
+
+      siteName: "Hero Kidz",
+
+      type: "website",
+
+      images: [
+        {
+          url: product.image,
+          width: 1200,
+          height: 630,
+          alt: product.title,
+        },
+      ],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: product.title,
+      description:
+        product.description?.slice(0, 160) ||
+        `Buy ${product.title} from Hero Kidz.`,
+      images: [product.image],
+    },
+
+    other: {
+      "product:price:amount": discountPrice.toString(),
+      "product:price:currency": "BDT",
+    },
+  };
+}
+
 const ProductDetails = async ({ params }) => {
   const collection = await dbConnect(collections.PRODUCTS);
   const { id } = await params;
