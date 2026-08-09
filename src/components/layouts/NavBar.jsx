@@ -2,6 +2,7 @@ import Link from "next/link";
 import Logo from "./Logo";
 import NavLink from "../button/NavLink";
 import { AiOutlineShoppingCart } from "react-icons/ai";
+import AuthButton from "../button/AuthButton";
 
 const NavBar = () => {
     const nav = <>
@@ -43,9 +44,7 @@ const NavBar = () => {
                 <Link href={"/cart"} className="btn btn-primary ">
                     <AiOutlineShoppingCart />
                 </Link>
-                <Link href={"/login"} className="btn btn-primary btn-outline">
-                    <button>Login</button>
-                </Link>
+                <AuthButton></AuthButton>
             </div>
         </div>
     );

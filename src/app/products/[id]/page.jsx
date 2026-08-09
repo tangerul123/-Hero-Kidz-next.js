@@ -8,6 +8,7 @@ import {
 } from "react-icons/fa";
 import { ObjectId } from "mongodb";
 import { notFound } from "next/navigation";
+import CartButton from "@/components/button/CartButton";
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
@@ -84,11 +85,12 @@ export async function generateMetadata({ params }) {
 const ProductDetails = async ({ params }) => {
   const collection = await dbConnect(collections.PRODUCTS);
   const { id } = await params;
-  const product = await collection.findOne({
+  const productDoc = await collection.findOne({
     _id: new ObjectId(id),
   });
 
-  if (!product) return notFound();
+  if (!productDoc) return notFound();
+  const product = JSON.parse(JSON.stringify(productDoc));
 
   const discountPrice = Math.round(
     product.price - (product.price * product.discount) / 100
@@ -166,13 +168,7 @@ const ProductDetails = async ({ params }) => {
 
           <div className="mt-8 flex gap-4">
 
-            <button className="btn btn-primary btn-lg flex-1">
-
-              <FaShoppingCart />
-
-              Add To Cart
-
-            </button>
+            <CartButton product={product}></CartButton>
 
             <button className="btn btn-secondary btn-lg flex-1">
 

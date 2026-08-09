@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { FaStar, FaShoppingCart } from "react-icons/fa";
+import CartButton from '../button/CartButton';
 
 const ProductCard = ({ product }) => {
     const discountPrice = Math.round(
@@ -64,10 +65,7 @@ const ProductCard = ({ product }) => {
 
                 {/* Button */}
                 <div className="card-actions mt-4">
-                    <button className="btn btn-primary w-full">
-                        <FaShoppingCart />
-                        Add to Cart
-                    </button>
+                    <CartButton></CartButton>
                 </div>
                 <div className="card-actions mt-2">
                     <Link href={`/products/${product._id}`} className="w-full">

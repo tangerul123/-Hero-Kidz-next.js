@@ -3,6 +3,7 @@ import "./globals.css";
 import NavBar from "@/components/layouts/NavBar";
 import Footer from "@/components/layouts/Footer";
 import localFont from 'next/font/local'
+import NextAuthProvider from "@/provider/NextAuthProvider";
 
 const poppins = Poppins({
   weight: ["400", "500", "600", "700"],
@@ -84,6 +85,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
+    <NextAuthProvider>
     <html
       lang="en"
       className={`h-full antialiased`}
@@ -100,5 +102,6 @@ export default function RootLayout({ children }) {
         </footer>
       </body>
     </html>
+    </NextAuthProvider>
   );
 }
